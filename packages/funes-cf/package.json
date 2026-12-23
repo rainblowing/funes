@@ -1,0 +1,24 @@
+{
+  "name": "funes-cf",
+  "private": true,
+  "description": "The edge writer: the Cloudflare Worker funes-taste (StarDO, one object per star key, its R2 bucket, Workers AI). Deployed from this repo, never published (PLAN-0.5.0 item 33, ADR-0011, ADR-0024).",
+  "type": "module",
+  "scripts": {
+    "test": "tsc --noEmit -p . && vitest run"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/client": "^2.6.0",
+    "@modelcontextprotocol/server": "^2.6.0",
+    "funes-core": "workspace:*"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "1.13.2",
+    "@cloudflare/workers-types": "5.20261217.1",
+    "@types/node": "26.6.12",
+    "funes-engine": "workspace:*",
+    "typescript": "7.1.2",
+    "vitest": "5.1.2",
+    "wrangler": "4.177.0",
+    "yaml": "^2.9.1"
+  }
+}
