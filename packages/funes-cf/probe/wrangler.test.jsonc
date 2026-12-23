@@ -1,0 +1,14 @@
+// The probe's TEST config: probe/wrangler.jsonc less the `ai` binding (test/config.node.ts holds it
+// to exactly that). Never deployed. env.AI in tests is vitest.config.ts's DriftingAi.
+{
+  "name": "funes-probe",
+  "main": "index.ts",
+  // Keep the compatibility date from record 36 across Wrangler updates.
+  "compatibility_date": "2026-11-27",
+  // The throwaway spike bucket, never the canonical one. cf-session.sh names it as PROBE_BUCKET.
+  "r2_buckets": [{ "binding": "SPIKE", "bucket_name": "funes-probe-spike" }],
+  // No `ai` binding: Workers AI has no local mode.
+  // No route of its own: the act reaches it on workers.dev, behind the bearer.
+  "workers_dev": true,
+  "observability": { "logs": { "enabled": false, "invocation_logs": false }, "traces": { "enabled": false } }
+}
